@@ -1,0 +1,406 @@
+@page "/"
+@page "/people"
+@using PersonRepository.Models
+@inject PersonRepository.Services.IPersonService PersonService
+@inject Microsoft.JSInterop.IJSRuntime JSRuntime
+
+<PageTitle>People</PageTitle>
+
+<div class="people-page">
+    <div class="people-toolbar card">
+        <div class="toolbar-main">
+            <div class="search-box">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input class="form-control" aria-label="Search people" placeholder="Search by name, team, skill, or note..." @bind="searchTerm" @bind:event="oninput" />
+            </div>
+            <button class="btn btn-primary add-person-button" @onclick="OpenAddPerson">
+                <span aria-hidden="true">+</span> Add person
+            </button>
+        </div>
+    </div>
+
+    <div class="people-table-card card">
+        @if (isLoading)
+        {
+            <div class="empty-state">Loading people...</div>
+        }
+        else if (filteredPeople.Count == 0)
+        {
+            <div class="empty-state">
+                <strong>No people found</strong>
+                <span>Try a different search or add a new person.</span>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table people-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th><button class="table-header-button" @onclick='() => SortBy("Name")'>Name @SortIndicator("Name")</button></th>
+                            <th><button class="table-header-button" @onclick='() => SortBy("Team")'>Team @SortIndicator("Team")</button></th>
+                            <th><button class="table-header-button" @onclick='() => SortBy("Skills")'>Skills @SortIndicator("Skills")</button></th>
+                            <th><button class="table-header-button" @onclick='() => SortBy("LatestNote")'>Latest note @SortIndicator("LatestNote")</button></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var person in PagedPeople)
+                        {
+                            var latestNote = LatestNote(person.Id);
+                            <tr class="person-row" role="button" tabindex="0" @onclick="() => OpenEditPerson(person)" @onkeydown="(args) => OpenPersonOnKeyDown(args, person)">
+                                <td>
+                                    <div class="person-name-cell">
+                                        <span class="person-avatar" style="@AvatarStyle(person.Name)" aria-hidden="true">@Initials(person.Name)</span>
+                                        <strong>@person.Name</strong>
+                                    </div>
+                                </td>
+                                <td><span class="team-label">@(string.IsNullOrWhiteSpace(person.Team) ? "—" : person.Team)</span></td>
+                                <td>
+                                    @if (person.PersonSkills.Count == 0)
+                                    {
+                                        <span class="muted-value">No skills yet</span>
+                                    }
+                                    else
+                                    {
+                                        <div class="skill-list">
+                                            @foreach (var skill in person.PersonSkills.Select(ps => ps.Skill?.Name).Where(name => !string.IsNullOrWhiteSpace(name)).Distinct().Take(2))
+                                            {
+                                                <span class="skill-pill">@skill</span>
+                                            }
+                                            @if (person.PersonSkills.Select(ps => ps.Skill?.Name).Where(name => !string.IsNullOrWhiteSpace(name)).Distinct().Count() > 2)
+                                            {
+                                                <span class="skill-pill more">+@(person.PersonSkills.Select(ps => ps.Skill?.Name).Where(name => !string.IsNullOrWhiteSpace(name)).Distinct().Count() - 2) more</span>
+                                            }
+                                        </div>
+                                    }
+                                </td>
+                                <td class="note-cell">
+                                    @if (latestNote is null)
+                                    {
+                                        <span class="muted-value">No notes yet</span>
+                                    }
+                                    else
+                                    {
+                                        <span title="@latestNote.Notes">@Preview(latestNote.Notes)</span>
+                                        <small>@latestNote.HelpedAt.ToString("MMM d, yyyy")</small>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (TotalPages > 1)
+            {
+                <div class="pagination-bar">
+                    <span class="pagination-summary">Showing @PageStart–@PageEnd of @filteredPeople.Count</span>
+                    <div class="pagination-controls">
+                        <button class="pagination-text-button" disabled="@(currentPage == 1)" @onclick="PreviousPage">Previous</button>
+                        @foreach (var pageNumber in Enumerable.Range(1, TotalPages))
+                        {
+                            <button class="pagination-number @(currentPage == pageNumber ? "active" : string.Empty)" aria-label="Go to page @pageNumber" aria-current="@(currentPage == pageNumber ? "page" : null)" @onclick="() => GoToPage(pageNumber)">@pageNumber</button>
+                        }
+                        <button class="pagination-text-button" disabled="@(currentPage == TotalPages)" @onclick="NextPage">Next</button>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@if (showPersonDialog)
+{
+    <div class="dialog-backdrop" role="presentation" @onclick="ClosePersonDialog">
+        <section class="person-dialog card" role="dialog" aria-modal="true" aria-labelledby="person-dialog-title" @onclick:stopPropagation="true">
+            <div class="dialog-header">
+                <div class="dialog-title-group">
+                    @if (editingPerson is not null)
+                    {
+                        <span class="person-avatar dialog-avatar" style="@AvatarStyle(editingPerson.Name)" aria-hidden="true">@Initials(editingPerson.Name)</span>
+                    }
+                    <h2 id="person-dialog-title">@(editingPerson is null ? "Add person" : "Edit person")</h2>
+                </div>
+                <button class="dialog-close" aria-label="Close" @onclick="ClosePersonDialog">×</button>
+            </div>
+            <div class="dialog-body">
+                <div class="row g-3">
+                    <div class="col-md-7">
+                        <label class="form-label" for="person-name">Name</label>
+                        <input id="person-name" class="form-control" @bind="editName" autofocus />
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label" for="person-team">Team</label>
+                        <input id="person-team" class="form-control" @bind="editTeam" placeholder="e.g. Engineering" />
+                    </div>
+                </div>
+                @if (editingPerson is not null)
+                {
+                    <div class="dialog-section">
+                        <h3>Skills</h3>
+                        @if (editingPerson.PersonSkills.Count == 0)
+                        {
+                            <p class="muted-value">No skills recorded yet.</p>
+                        }
+                        else
+                        {
+                            <div class="skill-list">
+                                @foreach (var skill in editingPerson.PersonSkills.Where(ps => ps.Skill is not null).GroupBy(ps => ps.SkillId).Select(group => group.First()))
+                                {
+                                    <span class="skill-pill">
+                                        <span>@skill.Skill!.Name</span>
+                                        <button type="button" class="skill-remove" aria-label="Remove @skill.Skill.Name" @onclick="() => RemoveSkill(skill.SkillId)">×</button>
+                                    </span>
+                                }
+                            </div>
+                        }
+                        <div class="input-group mt-3">
+                            <input class="form-control" placeholder="Add a skill" @bind="newSkillName" @bind:event="oninput" @onkeydown="HandleSkillKeyDown" />
+                            <button class="btn btn-outline-primary" @onclick="AddSkillToPerson">Add skill</button>
+                        </div>
+                    </div>
+                    <div class="dialog-section">
+                        <h3>Recent notes</h3>
+                        @foreach (var record in helps.Where(help => help.PersonId == editingPerson.Id).Take(5))
+                        {
+                            <div class="note-item">
+                                <div>
+                                    <strong>@record.Skill.Name</strong>
+                                    <small>@record.HelpedAt.ToString("MMM d, yyyy")</small>
+                                </div>
+                                <div class="note-editor">
+                                    <textarea class="form-control form-control-sm" rows="2" placeholder="Add a note" @bind="record.Notes"></textarea>
+                                    <button class="btn btn-sm btn-outline-primary" @onclick="() => SaveNote(record)">Save note</button>
+                                </div>
+                            </div>
+                        }
+                        @if (!helps.Any(help => help.PersonId == editingPerson.Id))
+                        {
+                            <p class="muted-value">No help notes recorded yet.</p>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="dialog-footer">
+                @if (editingPerson is not null)
+                {
+                    <button class="btn btn-outline-danger me-auto" @onclick="DeletePerson">Delete</button>
+                }
+                <button class="btn btn-outline-secondary" @onclick="ClosePersonDialog">Cancel</button>
+                <button class="btn btn-primary" @onclick="SavePerson">@(editingPerson is null ? "Add person" : "Save changes")</button>
+            </div>
+        </section>
+    </div>
+}
+
+@code {
+    private List<Person> people = new();
+    private List<PersonSkill> helps = new();
+    private string _searchTerm = string.Empty;
+    private int currentPage = 1;
+    private const int PageSize = 5;
+    private bool isLoading = true;
+    private bool showPersonDialog;
+    private Person? editingPerson;
+    private string editName = string.Empty;
+    private string editTeam = string.Empty;
+    private string newSkillName = string.Empty;
+    private string sortColumn = "Name";
+    private bool sortAscending = true;
+
+    private string searchTerm
+    {
+        get => _searchTerm;
+        set
+        {
+            _searchTerm = value;
+            currentPage = 1;
+        }
+    }
+
+    private List<Person> filteredPeople
+    {
+        get
+        {
+            var result = people
+                .Where(person => string.IsNullOrWhiteSpace(searchTerm)
+            || person.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
+            || person.Team.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
+            || person.PersonSkills.Any(skill => skill.Skill?.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) == true))
+                .ToList();
+
+            return sortColumn switch
+            {
+                "Team" => (sortAscending ? result.OrderBy(person => person.Team) : result.OrderByDescending(person => person.Team)).ThenBy(person => person.Name).ToList(),
+                "Skills" => (sortAscending ? result.OrderBy(person => SkillText(person)) : result.OrderByDescending(person => SkillText(person))).ThenBy(person => person.Name).ToList(),
+                "LatestNote" => (sortAscending ? result.OrderBy(person => LatestNote(person.Id)?.HelpedAt) : result.OrderByDescending(person => LatestNote(person.Id)?.HelpedAt)).ThenBy(person => person.Name).ToList(),
+                _ => (sortAscending ? result.OrderBy(person => person.Name) : result.OrderByDescending(person => person.Name)).ToList()
+            };
+        }
+    }
+
+    private IEnumerable<Person> PagedPeople => filteredPeople.Skip((currentPage - 1) * PageSize).Take(PageSize);
+    private int TotalPages => Math.Max(1, (int)Math.Ceiling(filteredPeople.Count / (double)PageSize));
+    private int PageStart => filteredPeople.Count == 0 ? 0 : ((currentPage - 1) * PageSize) + 1;
+    private int PageEnd => Math.Min(currentPage * PageSize, filteredPeople.Count);
+
+    protected override async Task OnInitializedAsync() => await LoadAll();
+
+    private async Task LoadAll()
+    {
+        isLoading = true;
+        people = await PersonService.GetPeopleAsync();
+        helps = await PersonService.GetHelpRecordsAsync();
+        currentPage = Math.Min(currentPage, TotalPages);
+        isLoading = false;
+    }
+
+    private PersonSkill? LatestNote(int personId) => helps.FirstOrDefault(help => help.PersonId == personId && !string.IsNullOrWhiteSpace(help.Notes));
+
+    private static string Preview(string? note)
+    {
+        var value = note?.Trim() ?? string.Empty;
+        return value.Length > 40 ? $"{value[..37]}..." : value;
+    }
+
+    private static string SkillText(Person person) => string.Join(", ", person.PersonSkills
+        .Select(skill => skill.Skill?.Name)
+        .Where(name => !string.IsNullOrWhiteSpace(name))
+        .Distinct()
+        .OrderBy(name => name));
+
+    private void SortBy(string column)
+    {
+        if (sortColumn == column)
+            sortAscending = !sortAscending;
+        else
+        {
+            sortColumn = column;
+            sortAscending = true;
+        }
+
+        currentPage = 1;
+    }
+
+    private string SortIndicator(string column) => sortColumn == column
+        ? (sortAscending ? "↑" : "↓")
+        : string.Empty;
+
+    private static string Initials(string name)
+    {
+        var words = name.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (words.Length == 0)
+            return string.Empty;
+
+        return words.Length == 1
+            ? words[0][..1].ToUpperInvariant()
+            : string.Concat(words[0][..1], words[^1][..1]).ToUpperInvariant();
+    }
+
+    private static string AvatarStyle(string name)
+    {
+        var gradients = new[]
+        {
+            "linear-gradient(135deg, #4f46e5, #7c3aed)",
+            "linear-gradient(135deg, #2563eb, #9333ea)",
+            "linear-gradient(135deg, #4338ca, #c026d3)",
+            "linear-gradient(135deg, #1d4ed8, #7e22ce)",
+            "linear-gradient(135deg, #6366f1, #a855f7)"
+        };
+        var hash = StringComparer.OrdinalIgnoreCase.GetHashCode(name) & int.MaxValue;
+        return $"background: {gradients[hash % gradients.Length]};";
+    }
+
+    private void OpenAddPerson()
+    {
+        editingPerson = null;
+        editName = string.Empty;
+        editTeam = string.Empty;
+        newSkillName = string.Empty;
+        showPersonDialog = true;
+    }
+
+    private void OpenPersonOnKeyDown(KeyboardEventArgs args, Person person)
+    {
+        if (args.Key is "Enter" or " ")
+            OpenEditPerson(person);
+    }
+
+    private void OpenEditPerson(Person person)
+    {
+        editingPerson = person;
+        editName = person.Name;
+        editTeam = person.Team;
+        newSkillName = string.Empty;
+        showPersonDialog = true;
+    }
+
+    private void ClosePersonDialog() => showPersonDialog = false;
+
+    private async Task SavePerson()
+    {
+        if (string.IsNullOrWhiteSpace(editName))
+            return;
+
+        if (editingPerson is null)
+            await PersonService.AddPersonAsync(editName.Trim(), editTeam.Trim());
+        else
+            await PersonService.UpdatePersonAsync(editingPerson.Id, editName.Trim(), editTeam.Trim());
+
+        ClosePersonDialog();
+        await LoadAll();
+    }
+
+    private async Task AddSkillToPerson()
+    {
+        if (editingPerson is null || string.IsNullOrWhiteSpace(newSkillName))
+            return;
+
+        await PersonService.AddSkillToPersonAsync(editingPerson.Id, newSkillName);
+        newSkillName = string.Empty;
+        await LoadAll();
+        editingPerson = people.FirstOrDefault(person => person.Id == editingPerson.Id);
+    }
+
+    private async Task RemoveSkill(int skillId)
+    {
+        if (editingPerson is null)
+            return;
+
+        await PersonService.RemoveSkillFromPersonAsync(editingPerson.Id, skillId);
+        var personId = editingPerson.Id;
+        await LoadAll();
+        editingPerson = people.FirstOrDefault(person => person.Id == personId);
+    }
+
+    private async Task HandleSkillKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter")
+            await AddSkillToPerson();
+    }
+
+    private async Task SaveNote(PersonSkill record)
+    {
+        await PersonService.UpdatePersonSkillAsync(record.Id, record.Notes);
+        await LoadAll();
+        if (editingPerson is not null)
+            editingPerson = people.FirstOrDefault(person => person.Id == editingPerson.Id);
+    }
+
+    private async Task DeletePerson()
+    {
+        if (editingPerson is null)
+            return;
+
+        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", $"Are you sure you want to delete '{editingPerson.Name}'?");
+        if (!confirmed)
+            return;
+
+        await PersonService.DeletePersonAsync(editingPerson.Id);
+        ClosePersonDialog();
+        await LoadAll();
+    }
+
+    private void PreviousPage() => currentPage = Math.Max(1, currentPage - 1);
+    private void NextPage() => currentPage = Math.Min(TotalPages, currentPage + 1);
+    private void GoToPage(int page) => currentPage = Math.Clamp(page, 1, TotalPages);
+}

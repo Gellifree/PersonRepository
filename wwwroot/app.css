@@ -1,0 +1,1205 @@
+h1:focus {
+    outline: none;
+}
+
+/* Dark application theme */
+html,
+body {
+    background-color: #111113;
+    color: #ffffff;
+}
+
+.app-dark {
+    background-color: #111113;
+    color: #ffffff;
+}
+
+.app-dark .container,
+.app-dark .people-page {
+    color: #ffffff;
+}
+
+.app-dark .bg-primary,
+.app-dark .navbar.bg-primary,
+.app-dark .btn-primary {
+    background-color: #7969f5 !important;
+    border-color: #7969f5 !important;
+    color: #ffffff !important;
+}
+
+.app-dark .btn-primary:hover,
+.app-dark .btn-primary:focus-visible {
+    background-color: #6959e4 !important;
+    border-color: #6959e4 !important;
+}
+
+.app-dark .navbar-brand,
+.app-dark .nav-link,
+.app-dark h1,
+.app-dark h2,
+.app-dark h3,
+.app-dark h4,
+.app-dark h5,
+.app-dark h6,
+.app-dark strong,
+.app-dark label,
+.app-dark th,
+.app-dark td {
+    color: #ffffff;
+}
+
+.app-dark .card,
+.app-dark .people-toolbar,
+.app-dark .people-table-card,
+.app-dark .person-dialog {
+    background-color: #18181a;
+    border-color: #2c2c31;
+    color: #ffffff;
+}
+
+.app-dark .form-control,
+.app-dark .form-select {
+    background-color: #111113;
+    border-color: #3a3a42;
+    color: #ffffff;
+}
+
+.app-dark .form-control:focus,
+.app-dark .form-select:focus {
+    background-color: #111113;
+    border-color: #7969f5;
+    box-shadow: 0 0 0 0.2rem rgba(121, 105, 245, 0.25);
+    color: #ffffff;
+}
+
+.app-dark .form-control::placeholder {
+    color: #898995;
+}
+
+.app-dark .people-table {
+    --bs-table-bg: #18181a;
+    --bs-table-color: #ffffff;
+    --bs-table-border-color: #2c2c31;
+    color: #ffffff;
+}
+
+.app-dark .people-table th {
+    border-bottom-color: #3a3a42;
+    color: #b7b5c4;
+}
+
+.app-dark .people-table td {
+    border-bottom-color: #29292e;
+}
+
+.app-dark .person-row:hover,
+.app-dark .person-row:focus-visible {
+    background-color: #222226;
+}
+
+.app-dark .team-label,
+.app-dark .page-subtitle,
+.app-dark .result-count,
+.app-dark .pagination-summary,
+.app-dark .muted-value,
+.app-dark .eyebrow {
+    color: #aaa8b6;
+}
+
+.app-dark .search-icon,
+.app-dark .note-cell small,
+.app-dark .note-item small {
+    color: #aaa8b6;
+}
+
+.app-dark .skill-pill {
+    background-color: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+}
+
+.app-dark .skill-pill.more {
+    background-color: transparent;
+    border-color: #aaa8b6;
+    color: #ffffff;
+}
+
+.app-dark .btn-outline-secondary,
+.app-dark .btn-outline-primary {
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.app-dark .btn-outline-secondary:hover,
+.app-dark .btn-outline-primary:hover,
+.app-dark .btn-outline-secondary:focus-visible,
+.app-dark .btn-outline-primary:focus-visible {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #111113;
+}
+
+.app-dark .btn-outline-danger {
+    border-color: #ef4444;
+    color: #ff6b6b;
+}
+
+.app-dark .btn-outline-danger:hover,
+.app-dark .btn-outline-danger:focus-visible {
+    background-color: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+.app-dark .pagination-text-button {
+    color: #ffffff;
+}
+
+.app-dark .pagination-text-button:disabled {
+    color: #686872;
+}
+
+.app-dark .pagination-number {
+    background-color: #18181a;
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.app-dark .pagination-number:hover,
+.app-dark .pagination-number.active {
+    background-color: #7969f5;
+    border-color: #7969f5;
+    color: #ffffff;
+}
+
+.app-dark .pagination-bar,
+.app-dark .dialog-header,
+.app-dark .dialog-footer,
+.app-dark .note-item {
+    border-color: #2c2c31;
+}
+
+.app-dark .dialog-close {
+    color: #ffffff;
+}
+
+.app-dark .empty-state {
+    color: #ffffff;
+}
+
+.app-dark footer {
+    background-color: #18181a;
+    color: #aaa8b6;
+}
+
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #26b050;
+}
+
+.invalid {
+    outline: 1px solid #e50000;
+}
+
+.validation-message {
+    color: #e50000;
+}
+
+#blazor-error-ui {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+
+.blazor-error-boundary {
+    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+    .blazor-error-boundary::after {
+        content: "An error has occurred."
+    }
+
+.darker-border-checkbox.form-check-input {
+    border-color: #929292;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+.status-bar-safe-area {
+    display: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+    .status-bar-safe-area {
+        display: flex;
+        position: sticky;
+        top: 0;
+        height: env(safe-area-inset-top);
+        background-color: #f7f7f7;
+        width: 100%;
+        z-index: 1;
+    }
+
+    .flex-column, .navbar-brand {
+        padding-left: env(safe-area-inset-left);
+    }
+}
+
+/* Light theme with dark-grey accents */
+.app-dark {
+    /* light background with dark text for consistency */
+    background-color: #f6f7f9;
+    color: #222222;
+    min-height: 100vh;
+}
+
+.app-dark .container {
+    color: #222222;
+}
+
+/* primary accent is a dark grey used for nav and buttons */
+.app-dark .bg-primary,
+.app-dark .navbar.bg-primary,
+.app-dark .btn-primary {
+    background-color: #2b2b2b !important;
+    border-color: #3a3a3a !important;
+    color: #ffffff !important; /* light text on dark buttons/nav */
+}
+
+.app-dark .navbar-brand,
+.app-dark .nav-link {
+    color: #ffffff !important; /* navbar sits on dark background */
+}
+
+.app-dark .card {
+    background-color: #ffffff; /* light card background */
+    border-color: #e3e6ea;
+    color: #222222;
+}
+
+.app-dark .list-group-item {
+    background-color: #ffffff;
+    border-color: #e3e6ea;
+    color: #222222;
+}
+
+.app-dark .form-control,
+.app-dark .form-select {
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #ced4da;
+}
+
+.app-dark .btn-primary {
+    color: #ffffff;
+}
+
+.app-dark a {
+    color: #2b5cff; /* darker blue for links on light background */
+}
+
+.app-dark footer {
+    background-color: #f1f3f5;
+    color: #6c757d;
+}
+
+.app-dark .badge.bg-secondary {
+    background-color: #2b2b2b;
+    color: #ffffff;
+}
+
+/* ensure error UI is readable on light background */
+.app-dark #blazor-error-ui {
+    background: lightyellow;
+    color: #222;
+}
+
+.people-page {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.page-heading h1,
+.person-dialog h2 {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.page-subtitle {
+    margin: 0.35rem 0 0;
+    color: #6c757d;
+}
+
+.eyebrow {
+    margin: 0 0 0.3rem;
+    color: #6c757d;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.add-person-button span {
+    margin-right: 0.35rem;
+    font-size: 1.2rem;
+    line-height: 0;
+}
+
+.add-person-button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.table-header-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-transform: inherit;
+}
+
+.table-header-button:hover,
+.table-header-button:focus-visible {
+    color: #7969f5;
+    outline: none;
+}
+
+.people-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.toolbar-main {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 1rem;
+}
+
+.search-box {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.search-box .form-control {
+    padding-left: 2.25rem;
+    border: 0;
+    box-shadow: none;
+}
+
+.search-box .form-control,
+.add-person-button {
+    min-height: 42px;
+    font-size: 0.9rem;
+}
+
+.search-box .form-control {
+    padding-top: 0.55rem;
+    padding-right: 1rem;
+    padding-bottom: 0.55rem;
+}
+
+.add-person-button {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+}
+
+.search-icon {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0.55rem;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 1.55rem;
+}
+
+.result-count,
+.pagination-summary,
+.muted-value {
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+.people-table-card {
+    overflow: hidden;
+}
+
+.people-table th {
+    padding: 1rem;
+    border-bottom: 1px solid #e3e6ea;
+    color: #6c757d;
+    font-size: 0.73rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.people-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #eef0f2;
+}
+
+.people-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.person-row {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.person-row:hover,
+.person-row:focus-visible {
+    background-color: #f7f8fa;
+    outline: none;
+}
+
+.person-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.person-avatar {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.person-name-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #212529;
+    font-weight: 650;
+    text-align: left;
+}
+
+.person-name-button:hover {
+    color: #2b5cff;
+    text-decoration: underline;
+}
+
+.team-label {
+    color: #495057;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.skill-pill {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: #eef1f5;
+    color: #495057;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.skill-pill.more {
+    background: #dee2e6;
+}
+
+.skill-remove {
+    margin-left: 0.35rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.95rem;
+    line-height: 0.8;
+    opacity: 0.7;
+}
+
+.skill-remove:hover,
+.skill-remove:focus-visible {
+    opacity: 1;
+}
+
+.note-cell {
+    width: 34%;
+    max-width: 420px;
+    color: #495057;
+}
+
+.note-cell span,
+.note-cell small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.note-cell small {
+    margin-top: 0.2rem;
+    color: #8a9299;
+    font-size: 0.73rem;
+}
+
+.actions-column {
+    width: 1%;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-top: 1px solid #eef0f2;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.pagination-text-button {
+    padding: 0.25rem 0;
+    border: 0;
+    background: transparent;
+    color: #495057;
+}
+
+.pagination-text-button:not(:disabled):hover {
+    color: #2b5cff;
+    text-decoration: underline;
+}
+
+.pagination-text-button:disabled {
+    color: #adb5bd;
+}
+
+.pagination-number {
+    display: inline-flex;
+    width: 1.85rem;
+    height: 1.85rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    color: #495057;
+    font-size: 0.82rem;
+}
+
+.pagination-number:hover,
+.pagination-number.active {
+    border-color: #2b2b2b;
+    background: #2b2b2b;
+    color: #ffffff;
+}
+
+.empty-state {
+    display: flex;
+    min-height: 220px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: #6c757d;
+}
+
+.dialog-backdrop {
+    position: fixed;
+    z-index: 1050;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(20, 24, 30, 0.52);
+}
+
+.person-dialog {
+    width: min(650px, 100%);
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+    scrollbar-color: #454653 #18181a;
+    scrollbar-width: thin;
+}
+
+.person-dialog::-webkit-scrollbar {
+    width: 8px;
+}
+
+.person-dialog::-webkit-scrollbar-track {
+    background: #18181a;
+}
+
+.person-dialog::-webkit-scrollbar-thumb {
+    border: 2px solid #18181a;
+    border-radius: 4px;
+    background: #454653;
+}
+
+.person-dialog::-webkit-scrollbar-thumb:hover {
+    background: #5b5d70;
+}
+
+.dialog-header,
+.dialog-footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.dialog-header {
+    justify-content: space-between;
+    border-bottom: 1px solid #eef0f2;
+}
+
+.dialog-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.dialog-title-group h2 {
+    font-size: 1.15rem;
+}
+
+.dialog-avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-basis: 2.25rem;
+}
+
+.dialog-body {
+    padding: 1.5rem;
+}
+
+.dialog-footer {
+    justify-content: flex-end;
+    border-top: 1px solid #eef0f2;
+}
+
+.dialog-close {
+    display: inline-flex;
+    width: 1.75rem;
+    height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: #28272a;
+    color: #6c757d;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.dialog-section {
+    margin-top: 1.5rem;
+}
+
+.dialog-section h3 {
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.note-item {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid #eef0f2;
+    font-size: 0.87rem;
+}
+
+.note-item > div:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.note-item small {
+    display: block;
+    margin-top: 0.2rem;
+    color: #8a9299;
+    font-size: 0.73rem;
+}
+
+.note-editor {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    flex: 1;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.note-editor textarea {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 700px) {
+    .page-heading,
+    .pagination-bar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .people-toolbar {
+        flex-wrap: nowrap;
+    }
+
+    .toolbar-main {
+        min-width: 0;
+    }
+
+    .search-box {
+        flex: 1 1 200px;
+    }
+
+    .result-count {
+        display: none;
+    }
+
+    .people-table th,
+    .people-table td {
+        padding: 0.75rem;
+    }
+
+    .pagination-controls {
+        justify-content: space-between;
+    }
+
+    .note-item,
+    .note-editor {
+        align-items: stretch;
+    }
+
+    .note-item {
+        grid-template-columns: 1fr;
+    }
+
+    .note-editor textarea {
+        min-width: 0;
+    }
+
+    .note-editor {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Keep the dark theme as the final application-wide override. */
+html,
+body,
+.app-dark {
+    background-color: #111113 !important;
+    color: #ffffff !important;
+}
+
+.app-dark .card,
+.app-dark .people-toolbar,
+.app-dark .people-table-card,
+.app-dark .person-dialog,
+.app-dark .list-group-item {
+    background-color: #18181a !important;
+    border-color: #2c2c31 !important;
+    color: #ffffff !important;
+}
+
+.app-dark .bg-primary,
+.app-dark .navbar.bg-primary,
+.app-dark .btn-primary {
+    background-color: #7969f5 !important;
+    border-color: #7969f5 !important;
+    color: #ffffff !important;
+}
+
+.app-dark .form-control,
+.app-dark .form-select {
+    background-color: #111113 !important;
+    border-color: #3a3a42 !important;
+    color: #ffffff !important;
+}
+
+.app-dark .people-table {
+    --bs-table-bg: #18181a;
+    --bs-table-color: #ffffff;
+    --bs-table-border-color: #2c2c31;
+    background-color: #18181a !important;
+    color: #ffffff !important;
+}
+
+.app-dark .people-table th,
+.app-dark .people-table td,
+.app-dark .people-table strong,
+.app-dark .team-label {
+    color: #ffffff !important;
+}
+
+.app-dark .people-table th {
+    color: #66686d !important;
+}
+
+.app-dark .person-row:hover,
+.app-dark .person-row:focus-visible {
+    background-color: #222226 !important;
+}
+
+.app-dark .person-row:hover,
+.app-dark .person-row:focus-visible {
+    background-color: #28272a !important;
+    outline: none;
+}
+
+.app-dark .person-row:hover > td,
+.app-dark .person-row:focus-visible > td {
+    background-color: #28272a !important;
+}
+
+/* Consistent ten-pixel rounding for rectangular controls and surfaces. */
+.app-dark .card,
+.app-dark .person-dialog,
+.app-dark .form-control,
+.app-dark .form-select,
+.app-dark .btn,
+.app-dark .skill-pill,
+.app-dark .pagination-number,
+.app-dark .people-table-card {
+    border-radius: 10px !important;
+}
+
+.app-dark .person-dialog .input-group {
+    gap: 0.5rem;
+}
+
+.app-dark .person-dialog .input-group > .form-control,
+.app-dark .person-dialog .input-group > .btn {
+    border-radius: 10px !important;
+}
+
+.app-dark .skill-pill {
+    background-color: transparent !important;
+    border: 1px solid #ffffff !important;
+    color: #ffffff !important;
+}
+
+.app-dark .btn-outline-danger {
+    border-color: #ef4444 !important;
+    color: #ff6b6b !important;
+}
+
+.app-dark .btn-outline-danger:hover,
+.app-dark .btn-outline-danger:focus-visible {
+    background-color: #dc2626 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+.app-dark footer {
+    background-color: #18181a !important;
+    color: #aaa8b6 !important;
+}
+
+/* Softer contrast refinements */
+.app-dark,
+.app-dark .card,
+.app-dark .people-toolbar,
+.app-dark .people-table-card,
+.app-dark .person-dialog,
+.app-dark .list-group-item,
+.app-dark .people-table,
+.app-dark .people-table th,
+.app-dark .people-table td,
+.app-dark .people-table strong,
+.app-dark .team-label,
+.app-dark label,
+.app-dark h1,
+.app-dark h2,
+.app-dark h3,
+.app-dark h4,
+.app-dark h5,
+.app-dark h6 {
+    color: #e5e5e7 !important;
+}
+
+.app-dark {
+    font-size: 0.9rem;
+}
+
+.app-dark main {
+    padding-top: 4rem !important;
+}
+
+.app-dark .skill-pill {
+    border-radius: 0.35rem !important;
+    display: inline-flex;
+    align-items: center;
+}
+
+.app-dark .skill-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    color: #e5e5e7 !important;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.app-dark .person-dialog label {
+    color: #434549 !important;
+}
+
+.app-dark .person-dialog .dialog-section h3 {
+    color: #434549 !important;
+}
+
+.app-footer {
+    background-color: #18181a;
+    color: #d4d4d8;
+}
+
+.app-footer span {
+    color: #d4d4d8;
+}
+
+.footer-separator {
+    margin: 0 0.45rem;
+    color: #555660;
+}
+
+.about-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #aaa8b6;
+    text-decoration: underline;
+    text-underline-offset: 0.15rem;
+}
+
+.about-link:hover,
+.about-link:focus-visible {
+    color: #7969f5;
+}
+
+.about-dialog {
+    width: min(560px, 100%);
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+    border: 1px solid #2c2c31;
+    background-color: #18181a;
+    color: #e5e5e7;
+    scrollbar-color: #454653 #18181a;
+    scrollbar-width: thin;
+}
+
+.about-dialog .dialog-header,
+.about-dialog .dialog-footer {
+    border-color: #2c2c31;
+}
+
+.about-dialog h2 {
+    color: #f1f1f3;
+}
+
+.about-dialog .dialog-close {
+    color: #d4d4d8;
+}
+
+.about-details dd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.about-kicker {
+    margin: 0 0 0.25rem;
+    color: #434549;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.about-body {
+    padding: 1.5rem;
+}
+
+.about-description {
+    margin-bottom: 0.5rem;
+    color: #e5e5e7;
+}
+
+.about-version {
+    margin-bottom: 1.5rem;
+    color: #aaa8b6;
+    font-size: 0.85rem;
+}
+
+.about-details {
+    margin: 0;
+}
+
+.about-details > div {
+    padding: 0.75rem 0;
+    border-top: 1px solid #2c2c31;
+}
+
+.about-details dt {
+    margin-bottom: 0.25rem;
+    color: #434549;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.about-details dd {
+    margin: 0;
+    color: #d4d4d8;
+}
+
+.about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.about-links a {
+    color: #a69cff;
+}
+
+.about-links a:hover,
+.about-links a:focus-visible {
+    color: #7969f5;
+}
+
+.app-dark .people-table thead th {
+    color: #434549 !important;
+}
+
+.app-dark .pagination-summary {
+    color: #434549 !important;
+}
+
+.app-dark .people-toolbar {
+    width: 100%;
+    padding: 0 !important;
+    border: 0 !important;
+    background-color: #111113 !important;
+}
+
+.app-dark .search-box .form-control {
+    background-color: #18181a !important;
+    border-color: #2c2c31 !important;
+    font-size: 0.85rem !important;
+}
+
+.app-dark .skill-pill,
+.app-dark .btn-outline-secondary,
+.app-dark .btn-outline-primary,
+.app-dark .pagination-number {
+    border-color: #2a2d2f !important;
+}
+
+.app-dark .btn-outline-secondary,
+.app-dark .btn-outline-primary,
+.app-dark .pagination-number,
+.app-dark .pagination-text-button {
+    color: #d4d4d8 !important;
+}
+
+.app-dark .pagination-controls,
+.app-dark .pagination-summary,
+.app-dark .pagination-number,
+.app-dark .pagination-text-button {
+    color: #bdbdc5 !important;
+}
+
+.app-dark .skill-pill,
+.app-dark .form-control,
+.app-dark .form-select,
+.app-dark .btn-primary,
+.app-dark .dialog-close {
+    color: #e5e5e7 !important;
+}
+
+.app-dark .btn-outline-secondary:hover,
+.app-dark .btn-outline-primary:hover,
+.app-dark .btn-outline-secondary:focus-visible,
+.app-dark .btn-outline-primary:focus-visible {
+    background-color: #2a2d2f !important;
+    border-color: #2a2d2f !important;
+    color: #e5e5e7 !important;
+}
+
+.app-dark .btn-outline-danger {
+    background-color: #261c1d !important;
+    border-color: #6f3035 !important;
+    color: #e58b91 !important;
+}
+
+.app-dark .btn-outline-danger:hover,
+.app-dark .btn-outline-danger:focus-visible {
+    background-color: #3a2225 !important;
+    border-color: #9b3e46 !important;
+    color: #f0b0b4 !important;
+}
+

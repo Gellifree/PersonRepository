@@ -1,0 +1,78 @@
+﻿@inherits LayoutComponentBase
+@using System.Reflection
+
+<div class="d-flex flex-column min-vh-100 app-dark">
+    <main class="flex-fill container py-4">
+        @Body
+    </main>
+
+    <footer class="app-footer text-center py-3">
+        <div class="container small">
+            <span>© 2026 @ApplicationName</span>
+            <span class="footer-separator">·</span>
+            <button class="about-link" type="button" @onclick="OpenAbout">About</button>
+        </div>
+    </footer>
+</div>
+
+@if (showAbout)
+{
+    <div class="dialog-backdrop" role="presentation" @onclick="CloseAbout">
+        <section class="about-dialog card" role="dialog" aria-modal="true" aria-labelledby="about-title" @onclick:stopPropagation="true">
+            <div class="dialog-header">
+                <div>
+                    <p class="about-kicker">About</p>
+                    <h2 id="about-title">@ApplicationName</h2>
+                </div>
+                <button class="dialog-close" type="button" aria-label="Close About" @onclick="CloseAbout">×</button>
+            </div>
+            <div class="about-body">
+                <p class="about-description">A local-first team directory for keeping people, teams, skills, and notes organized.</p>
+                <div class="about-version">Version @ApplicationVersion</div>
+
+                <dl class="about-details">
+                    <div>
+                        <dt>Created by</dt>
+                        <dd>
+                            <span>Boglárka Mádli - UI/UX Designer</span>
+                            <span>Norbert Kovács - Medior Application Developer</span>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Technology</dt>
+                        <dd>.NET MAUI Hybrid, Blazor, and Entity Framework Core</dd>
+                    </div>
+                    <div>
+                        <dt>Local data</dt>
+                        <dd>SQLite database configured through appsettings.json</dd>
+                    </div>
+                </dl>
+
+                <div class="about-links">
+                    <a href="https://github.com/Gellifree/PersonRepository" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+                    <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GPL-3.0 license</a>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="btn btn-primary" type="button" @onclick="CloseAbout">Close</button>
+            </div>
+        </section>
+    </div>
+}
+
+@code {
+    private bool showAbout;
+
+    private static string ApplicationName =>
+        Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyTitleAttribute>()?.Title
+        ?? Assembly.GetExecutingAssembly().GetName().Name
+        ?? "Application";
+
+    private static string ApplicationVersion =>
+        Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+        ?? Assembly.GetExecutingAssembly().GetName().Version?.ToString(3)
+        ?? "Unknown";
+
+    private void OpenAbout() => showAbout = true;
+    private void CloseAbout() => showAbout = false;
+}
